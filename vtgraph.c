@@ -101,7 +101,7 @@ void show_image(outF, charsX, charsY, curr_char, doublesize)
       for (slice = 0; slice < charwidth; slice++) {
 	putc((int) (display[col][row][group][slice] + 0x3f), outF);
       }
-      if (!group)
+      if (group + 1 < groups)
 	putc('/', outF);
     }
     fprintf(outF, ";\n");
@@ -168,7 +168,7 @@ void dump_char(col, row)
 int col, row;
 {
   int group, slice, ypos, xpos, sixel;
-  char map[charwidth][charheight];
+  char map[charwidth][groups * 6];
   static char pmask[sixels_group] = { 0x01, 0x02, 0x04, 0x08, 0x10, 0x20 };
 
   for (group = 0; group < groups; group++) {

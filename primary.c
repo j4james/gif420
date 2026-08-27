@@ -244,7 +244,7 @@ void develop_sketch() {
     SketchDeveloped = FALSE;
     show_header();
     clear_image();
-    (void) develop(240, 72, MESSAGE_AREA + 1);
+    (void) develop(charwidth * 16, charheight * 6, MESSAGE_AREA + 1);
     lastX = 16;
     lastY = 6;
     SketchDeveloped = TRUE;

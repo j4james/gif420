@@ -163,40 +163,48 @@ extern unsigned char display [scrwidth][scrheight][groups][charwidth];
 #ifndef OPTIMISE_PACKING
 static bool cell_success;
 
+int group_mask(group)
+int group; {
+  if (group < groups - 1)
+    return (0xFF);
+  else
+    return ((1 << (charheight - group * 6)) - 1);
+}
+
 bool check_black(xpos, ypos)
 int xpos, ypos; {
-  static int i;
+  static int i, j;
 
   cell_success = TRUE;
   for (i = charwidth - 1; i; i--)
-    if (!(cell_success &= (display[xpos][ypos][0][i]==PC_BLACK) &
-	(display[xpos][ypos][1][i]==PC_BLACK)))
-      return(FALSE);
+    for (j = 0; j < groups; j++)
+      if (!(cell_success &= (display[xpos][ypos][j][i]==(PC_BLACK&group_mask(j)))))
+        return(FALSE);
   return(TRUE);
 }
 
 bool check_white(xpos, ypos)
 int xpos, ypos; {
-  static int i;
+  static int i, j;
 
   cell_success = TRUE;
   for (i = charwidth - 1; i; i--)
-    if (!(cell_success &= (display[xpos][ypos][0][i]==PC_WHITE) &
-	(display[xpos][ypos][1][i]==PC_WHITE)))
-      return(FALSE);
+    for (j = 0; j < groups; j++)
+      if (!(cell_success &= (display[xpos][ypos][j][i]==PC_WHITE)))
+        return(FALSE);
   return(TRUE);
 }
 
 #  ifdef CHECK_FOR_IDENTICAL
 bool check_other(xpos, ypos, dx, dy)
 int xpos, ypos, dx, dy; {
-  static int i;
+  static int i, j;
 
   cell_success = TRUE;
   for (i = charwidth - 1; i; i--)
-    if (!(cell_success &= (display[xpos][ypos][0][i] == display[dx][dy][0][i])
-	& (display[xpos][ypos][1][i] == display[dx][dy][1][i])))
-      return(FALSE);
+    for (j = 0; j < groups; j++)
+      if (!(cell_success &= (display[xpos][ypos][j][i] == display[dx][dy][j][i])))
+        return(FALSE);
   return(TRUE);
 }
 #  endif

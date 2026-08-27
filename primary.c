@@ -527,7 +527,7 @@ main(argc, argv)
 	usage();
     } else {
       verbose = TRUE;
-      if ((infile = fopen(argv[i], "r"))== NULL) {
+      if ((infile = fopen(argv[i], "rb"))== NULL) {
 	perror((char *) strcat("gif320: ", argv[i]));
 	exit(1);
       }

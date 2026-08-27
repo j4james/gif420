@@ -28,6 +28,7 @@
  */
 
 #include "gif320.h"
+#include <stdlib.h>
 
 /*
  * STRICT_DECODE means that, if an error is encountered in the GIF data,

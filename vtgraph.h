@@ -22,7 +22,7 @@
 
 /* ES_end_soft_font_defn ends the definition and puts the defined
  * font into G1. */
-#define ES_end_soft_font_defn "\033\\\033) @"
+#define ES_end_soft_font_defn "\033\\\033- @"
 
 #define ES_clear_to_eol "\033[K"
 #define ES_doublesize_top "\033#3"

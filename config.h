@@ -93,10 +93,10 @@
 #define scrwidth	80
 #define scrheight	24
 #define cells		96
-#define groups		2
-#define charwidth	15
-#define charheight	12
-#define sixels_group	(charheight / groups)
+#define groups		3
+#define charwidth	10
+#define charheight	16
+#define sixels_group	6
 
 #define XY_RATIO	(Ratio * (((float) scrwidth) / ((float) scrheight)))
 

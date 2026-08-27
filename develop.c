@@ -176,7 +176,7 @@ int xpos, ypos; {
   static int i, j;
 
   cell_success = TRUE;
-  for (i = charwidth - 1; i; i--)
+  for (i = charwidth - 1; i >= 0; i--)
     for (j = 0; j < groups; j++)
       if (!(cell_success &= (display[xpos][ypos][j][i]==(PC_BLACK&group_mask(j)))))
         return(FALSE);
@@ -188,7 +188,7 @@ int xpos, ypos; {
   static int i, j;
 
   cell_success = TRUE;
-  for (i = charwidth - 1; i; i--)
+  for (i = charwidth - 1; i >= 0; i--)
     for (j = 0; j < groups; j++)
       if (!(cell_success &= (display[xpos][ypos][j][i]==PC_WHITE)))
         return(FALSE);
@@ -201,7 +201,7 @@ int xpos, ypos, dx, dy; {
   static int i, j;
 
   cell_success = TRUE;
-  for (i = charwidth - 1; i; i--)
+  for (i = charwidth - 1; i >= 0; i--)
     for (j = 0; j < groups; j++)
       if (!(cell_success &= (display[xpos][ypos][j][i] == display[dx][dy][j][i])))
         return(FALSE);

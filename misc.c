@@ -33,7 +33,7 @@
 char *globtilde(name)
   char *name;
 {
-  char fname[255];
+  static char fname[255];
 
   if ((name == NULL) || (*name == '\0'))
     return (NULL);

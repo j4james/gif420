@@ -58,8 +58,8 @@ void commands_info(), domenu(), fatal(), show_header(),
 int parse();
 
 void usage() {
-  fprintf(stderr, "usage: gif320 -p (pipe: optimises from GIF on stdin)\n");
-  fprintf(stderr, "or:    gif320 <inputfile> ... (interactive)\n");
+  fprintf(stderr, "usage: gif420 -p (pipe: optimises from GIF on stdin)\n");
+  fprintf(stderr, "or:    gif420 <inputfile> ... (interactive)\n");
   exit(1);
 }
 
@@ -67,7 +67,7 @@ void fatal(s)
   char *s; {
   setup_vt(stdout);
   trap_off();
-  fprintf(stderr, "\n\ngif320: %s\n", s);
+  fprintf(stderr, "\n\ngif420: %s\n", s);
   exit(-1);
 }
 
@@ -394,7 +394,7 @@ void domenu()
 
     case '?':
       clean_rcs_keyword(VERSION, ArgLine);
-      printf("GIF320 version %s by %s\n", ArgLine, AUTHOR);
+      printf("GIF420 version %s by %s\n", ArgLine, AUTHOR);
       clean_rcs_keyword(LASTMOD, ArgLine);
       printf("Last modified %s\n", ArgLine);
       printf("Bugs and comments to %s.\n", BUG_ADDRESS);
@@ -431,7 +431,7 @@ void show_header() {
     printf("Filename: %19s", FName);
     mvcur(4, 53);
     clean_rcs_keyword(VERSION, tmp);
-    printf("GIF320 %s by doctorgonzo", tmp);
+    printf("GIF420 %s by doctorgonzo", tmp);
     mvcur(5, 51);
     printf("based on GIFView by Greg Reid");
     commands_info();
@@ -528,7 +528,7 @@ main(argc, argv)
     } else {
       verbose = TRUE;
       if ((infile = fopen(argv[i], "rb"))== NULL) {
-	perror((char *) strcat("gif320: ", argv[i]));
+	perror((char *) strcat("gif420: ", argv[i]));
 	exit(1);
       }
       if ((FName = strrchr(argv[i], '/')) == NULL)

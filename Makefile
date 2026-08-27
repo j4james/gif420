@@ -1,4 +1,4 @@
-# Makefile for "gif320" program.
+# Makefile for "gif420" program.
 #
 # Tested on MIPS Magnum, Tahoe BSD.
 # Should be portable since it only uses stdio and a
@@ -10,7 +10,7 @@ CFLAGS		= -g
 CC		= gcc
 SRCS		= develop.c primary.c misc.c readgif.c vtgraph.c
 OBJS		= develop.o primary.o misc.o readgif.o vtgraph.o
-TARGET		= gif320
+TARGET		= gif420
 
 $(TARGET): $(OBJS)
 	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS)

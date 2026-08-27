@@ -74,17 +74,17 @@
  * The bit that changes from version to version.
  */
 
-#define VERSION		"3.2"
+#define VERSION		"1.0"
 #define AUTHOR		"doctorgonzo <jm@maths.tcd.ie>"
 #define LASTMOD		"$Date: 1992/11/24 16:00:28 $"
 #define BUG_ADDRESS	"<jm@maths.tcd.ie>"
 
 /* -------------------------------------------------------------------- */
 
-#define PROMPT		"GIF320> "
+#define PROMPT		"GIF420> "
 
-/* VT-320 soft font settings: based around a maximum of 96 definable
- * character cells and 2 groups of 6-bit-high 15-byte SIXELs for the
+/* VT-420 soft font settings: based around a maximum of 96 definable
+ * character cells and 3 groups of 6-bit-high 10-byte SIXELs for the
  * cell definition.
  *
  * scrwidth and scrheight are the maximum size of the scrmap[][] array.

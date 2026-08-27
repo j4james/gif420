@@ -300,6 +300,7 @@ void readfile(pipe)
       else
 	domenu();
       free_image();
+      quit = TRUE;
       break;
     case ';':
       quit = TRUE;

@@ -16,9 +16,9 @@
 #define ES_move_cursor_right_N "\033[%dC"
 
 /* ES_clear_soft_font is a bug workaround. */
-#define ES_clear_soft_font "\033P1;1;0;8;1;1;16;0{ @"
+#define ES_clear_soft_font "\033P1;1;0;0;1;1;0;0{ @"
 
-#define ES_define_soft_font "\033P1;0;0;10;1;2;16;1{ @"
+#define ES_define_soft_font "\033P1;0;0;%d;1;2;%d;1{ @"
 
 /* ES_end_soft_font_defn ends the definition and puts the defined
  * font into G1. */

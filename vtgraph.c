@@ -409,7 +409,7 @@ FILE *file;
 bool state; {
   if (state) {
     trap_ignore();
-    fprintf(file, ES_define_soft_font);
+    fprintf(file, ES_define_soft_font, charwidth, charheight);
   } else {
     trap_on();
     fprintf(file, ES_end_soft_font_defn);
